@@ -36,7 +36,7 @@ textarea{height:80px;resize:none}
 </style></head><body>
 <img class="logo hide" id="logo" alt="쏼라쏼라 어학원">
 <div class="brand">쏼라쏼라 어학원</div>
-<h1 id="title">학부모 상담 신청</h1>
+<h1 id="title">학부모 유선 상담 신청</h1>
 <p class="sub">어머니, 안녕하세요.<br>날이 너무 추워졌네요.<br>우리 친구들의 기대되는 27년도를 위한<br>올해 마지막 정기상담을 시작하겠습니다.<br><br>편하신 날짜와 시간을 골라 주세요.</p>
 
 <div id="form">
@@ -63,7 +63,7 @@ function load(){
     D=r.dates;T=r.taken;
     if(first){first=false;
       if(r.logo){$('logo').src=r.logo;$('logo').classList.remove('hide');}
-      if(r.title){$('title').textContent=r.title;document.title='쏼라쏼라 어학원 · '+r.title;}}
+      if(r.title){var tt=r.title.replace('학부모 상담','학부모 유선 상담');$('title').textContent=tt;document.title='쏼라쏼라 어학원 · '+tt;}}
     drawDates();if(sel.date)drawTimes();
   }).catch(function(){$('dates').textContent='잠시 후 다시 열어 주세요.';});
 }
@@ -95,7 +95,7 @@ function send(){var f={date:sel.date,time:sel.time,name:v('name'),phone:v('phone
  .then(function(r){return r.json();}).then(function(r){
    if(!r.ok)throw new Error(r.error);
    $('form').classList.add('hide');var d=$('done');d.classList.remove('hide');
-   d.innerHTML='<div class="big">신청되었습니다</div><p class="sub">'+r.result.label+' '+fmt(r.result.time)+'<br>그날 뵙겠습니다.</p>';window.scrollTo(0,0);
+   d.innerHTML='<div class="big">신청되었습니다</div><p class="sub">'+r.result.label+' '+fmt(r.result.time)+'<br>전화로 뵙겠습니다.</p>';window.scrollTo(0,0);
  }).catch(function(e){g.disabled=false;g.textContent='상담 신청하기';
    $('err').textContent=(e&&e.message||'').replace(/^.*Error: /,'')||'다시 시도해 주세요.';sel.time=null;load();});}
 load();
