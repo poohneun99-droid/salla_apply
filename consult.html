@@ -37,7 +37,7 @@ textarea{height:80px;resize:none}
 <img class="logo hide" id="logo" alt="쏼라쏼라 어학원">
 <div class="brand">쏼라쏼라 어학원</div>
 <h1 id="title">학부모 상담 신청</h1>
-<p class="sub">상담은 <span id="min">20</span>분간 진행됩니다.<br>편하신 날짜와 시간을 골라 주세요.</p>
+<p class="sub">어머니, 안녕하세요.<br>날이 너무 추워졌네요.<br>우리 친구들의 기대되는 27년도를 위한<br>올해 마지막 정기상담을 시작하겠습니다.<br><br>편하신 날짜와 시간을 골라 주세요.</p>
 
 <div id="form">
   <div class="sec"><h2>1. 날짜</h2><div id="dates" class="load">불러오는 중…</div></div>
@@ -63,8 +63,7 @@ function load(){
     D=r.dates;T=r.taken;
     if(first){first=false;
       if(r.logo){$('logo').src=r.logo;$('logo').classList.remove('hide');}
-      if(r.title){$('title').textContent=r.title;document.title='쏼라쏼라 어학원 · '+r.title;}
-      if(r.minutes)$('min').textContent=r.minutes;}
+      if(r.title){$('title').textContent=r.title;document.title='쏼라쏼라 어학원 · '+r.title;}}
     drawDates();if(sel.date)drawTimes();
   }).catch(function(){$('dates').textContent='잠시 후 다시 열어 주세요.';});
 }
